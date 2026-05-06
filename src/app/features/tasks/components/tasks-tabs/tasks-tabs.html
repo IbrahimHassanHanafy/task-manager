@@ -1,0 +1,20 @@
+<div class="bg-white h-full">
+  <p-tabs [(value)]="selectedTab">
+    <p-tablist>
+      @for (tab of tabs; track tab?.['route']) {
+        <p-tab [value]="tab?.['route']">
+          <a
+            [routerLink]="[tab?.['route']]"
+            routerLinkActiveOptions="{ exact: true }"
+            class="flex items-center gap-2"
+            routerLinkActive="text-primary-4 font-semibold"
+          >
+            <i [class]="tab.icon"></i>
+            <span>{{ tab.label }}</span>
+          </a>
+        </p-tab>
+      }
+    </p-tablist>
+  </p-tabs>
+  <router-outlet />
+</div>

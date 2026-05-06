@@ -1,0 +1,31 @@
+<header class="border-b-2 border-gray-200">
+  <div class="flex items-center justify-between flex-wrap gap-4 px-6 py-4">
+    <div class="flex items-center gap-x-4 max-md:w-full">
+      <h2 class="text-black-1 font-semibold text-lg">
+        Data<span class="text-green-4">Pipeline</span>
+      </h2>
+      <div class="h-4 w-0.5 bg-gray-7"></div>
+      <p class="text-gray-8 text-sm font-medium">Background Process Manager</p>
+    </div>
+    @if (tasksCount()) {
+      <div
+        class="rounded-full py-1 px-3 border border-primary-4 bg-primary-5 text-primary-3 flex items-center gap-2"
+      >
+        <i class="size-3 rounded-full bg-primary-3 block"></i>
+        <p class="text-primary-3 font-medium">{{ tasksCount() }}</p>
+        <p class="text-primary-3 font-medium">task running</p>
+      </div>
+    } @else {
+      <div
+        class="rounded-full py-1 px-3 border border-gray-7 bg-gray-4 text-gray-8 flex items-center gap-2"
+      >
+        <i class="size-3 rounded-full bg-gray-11 block"></i>
+        <p class="text-gray-11">Idle</p>
+      </div>
+    }
+
+    <div class="rounded-lg border border-gray-500 bg-gray-100 text-gray-800 px-3 py-1">
+      12:25:59
+    </div>
+  </div>
+</header>

@@ -1,0 +1,19 @@
+<div class="text-center">
+  @if (activity().length) {
+    @for (item of activity(); track item) {
+      <div class="border-b border-gray-7 p-2 w-full text-start">
+        <span class="text-gray-6 me-2 text-sm">{{ item.logDate }}</span>
+        <span class="text-blue-3 font-medium text-sm">{{ item.description }}</span>
+      </div>
+    }
+    <p-button
+      [label]="'clear log'"
+      severity="secondary"
+      styleClass="underline mt-4"
+      (onClick)="onClearLog()"
+      [text]="true"
+    ></p-button>
+  } @else {
+    <p class="text-black-2 py-8">Empty Activity</p>
+  }
+</div>

@@ -1,0 +1,44 @@
+@if (data()?.id) {
+  <section class="rounded-lg border-b border-gray-200 py-4 px-5">
+    <app-data-viewer-header [task]="data()"></app-data-viewer-header>
+
+    <app-data-viewer-progress [task]="data()"></app-data-viewer-progress>
+
+    <div class="grid grid-cols-2 gap-2 pt-4">
+      @if (isRunning()) {
+        <p-button
+          [label]="'Pause'"
+          severity="secondary"
+          styleClass="rounded-md  py-1 text-green-900 w-full"
+          [outlined]="true"
+          icon="pi pi-pause"
+          (onClick)="onPause()"
+        ></p-button>
+      }
+      @if (isPause()) {
+        <p-button
+          [label]="'Resume'"
+          severity="secondary"
+          styleClass="rounded-md  py-1 text-green-900 w-full"
+          [outlined]="true"
+          icon="pi pi-play"
+          (onClick)="onResume()"
+        ></p-button>
+      }
+
+      @if (isPause() || isRunning()) {
+        <p-button
+          [label]="'Remove'"
+          severity="secondary"
+          styleClass="rounded-md py-1 text-gray-500 w-full"
+          [outlined]="true"
+          icon="pi pi-trash"
+          (onClick)="onRemove()"
+        ></p-button>
+      }
+    </div>
+  </section>
+  <app-data-viewer-list [task]="data()"></app-data-viewer-list>
+} @else {
+  <p class="px-5 py-6 text-center text-black-2 font-medium">No task selected to view</p>
+}

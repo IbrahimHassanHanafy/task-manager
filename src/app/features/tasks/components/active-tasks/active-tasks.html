@@ -1,0 +1,45 @@
+<div class="px-6 pt-5 pb-3 border-b-2 border-gray-7 bg-white">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <h3 class="font-bold text-black-1 text-3xl">Active Tasks</h3>
+      <p class="text-sm font-medium text-secondary-1">Monitor , pause , and inspect data collection in progress</p>
+    </div>
+    @if (statusCount().running) {
+      <p-button
+        [label]="'Pause All'"
+        severity="secondary"
+        styleClass="rounded-md  py-1 text-green-900 w-full"
+        [outlined]="true"
+        icon="pi pi-pause"
+        (onClick)="onPauseAll()"
+      ></p-button>
+    }
+  </div>
+  <div class="flex gap-3 flex-wrap mt-3">
+    <div class="flex rounded-lg border border-gray-7 bg-gray-4 py-1 px-3 items-center gap-2">
+      <i class="size-3 rounded-full block bg-gray-9"></i>
+      <p class="font-semibold text-gray-10">{{ statusCount().total }}</p>
+      <p class="text-gray-8">total</p>
+    </div>
+    <div class="flex rounded-lg border border-gray-7 bg-gray-4 py-1 px-3 items-center gap-2">
+      <i class="size-3 rounded-full block bg-gray-4"></i>
+      <p class="font-semibold text-gray-10">{{ statusCount().running }}</p>
+      <p class="text-gray-8">running</p>
+    </div>
+    <div class="flex rounded-lg border border-gray-7 bg-gray-4 py-1 px-3 items-center gap-2">
+      <i class="size-3 rounded-full block bg-orange-1"></i>
+      <p class="font-semibold text-gray-10">{{ statusCount().paused }}</p>
+      <p class="text-gray-8">paused</p>
+    </div>
+    <div class="flex rounded-lg border border-gray-7 bg-gray-4 py-1 px-3 items-center gap-2">
+      <i class="size-3 rounded-full block bg-green-3"></i>
+      <p class="font-semibold text-gray-10">{{ statusCount().completed }}</p>
+      <p class="text-gray-8">completed</p>
+    </div>
+    <div class="flex rounded-lg border border-gray-7 bg-gray-4 py-1 px-3 items-center gap-2">
+      <i class="size-3 rounded-full block bg-red-2"></i>
+      <p class="font-semibold text-gray-10">{{ statusCount().failed }}</p>
+      <p class="text-gray-8">failed</p>
+    </div>
+  </div>
+</div>

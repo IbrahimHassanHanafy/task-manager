@@ -1,0 +1,94 @@
+<section
+  class="bg-white rounded-lg border-2 border-primary-6 border-s-4 border-s-primary py-4 px-5 mb-4"
+>
+  <div class="flex items-start justify-between gap-4">
+    <div>
+      <h3 class="uppercase text-lg font-semibold">
+        Get {{ data()?.task?.amount }} {{ data()?.task?.dataType }}
+      </h3>
+      <div class="flex items-center gap-3 text-gray-6">
+        <span>{{ data()?.task?.taskName }}</span>
+        <span>.</span>
+        <span>every</span>
+        <span>{{ data()?.task?.intervalTime }}s</span>
+        <span>.</span>
+        <p
+          class="bg-blue-2 text-blue-1 border border-blue-4 py-1 px-3 rounded-md uppercase font-medium"
+        >
+          {{ data()?.task?.dataType }}
+        </p>
+      </div>
+    </div>
+    <div
+      class="flex gap-x-1.5 items-center py-1 px-3 rounded-full border border-green-3 bg-primary-5 text-green-4"
+    >
+      <i class="block size-2 rounded-full bg-green-4"></i>
+      <p class="font-semibold text-sm text-green-4">{{ data()?.status }}</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="flex justify-between items-center gap-3">
+      <div class="flex items-center gap-x-2 mb-2">
+        <span class="text-primary font-semibold text-2xl">{{ data()?.requestNumber }}</span>
+        <span class="text-gray-6">/</span>
+        <span class="text-gray-6">{{ data()?.task?.amount }}</span>
+        <span class="text-gray-11">{{ data()?.task?.dataType }}</span>
+      </div>
+      <div class="text-gray-6">
+        <i class="pi pi-clock text-sm! me-1"></i>
+        <span>{{ data()?.task?.intervalTime }} s</span>
+      </div>
+    </div>
+    <div class="bg-gray-13 h-2 rounded-full flex">
+      @let _width = ((data()?.requestNumber ?? 0) / (data()?.task?.amount ?? 1)) * 100;
+      <div class="h-full rounded-full bg-primary-2" [ngStyle]="{ width: _width + '%' }"></div>
+    </div>
+
+    <div class="flex justify-between items-center pt-4">
+      <div class="flex items-center gap-x-3 font-normal">
+        <p class="text-primary-7">Fetched:</p>
+        <p class="text-primary-7">{{ data()?.requestName }}</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <p-button
+          [label]="'View'"
+          styleClass="rounded-md bg-green-50 py-1 text-green-700"
+          [outlined]="true"
+          icon="pi pi-eye"
+          (onClick)="onView()"
+        ></p-button>
+        @if (isPause()) {
+          <p-button
+            [label]="'Resume'"
+            severity="secondary"
+            styleClass="rounded-md  py-1 text-green-900"
+            [outlined]="true"
+            [icon]="'pi pi-play'"
+            (onClick)="onResume()"
+          ></p-button>
+        }
+
+        @if (isRunning()) {
+          <p-button
+            [label]="'Pause'"
+            severity="secondary"
+            styleClass="rounded-md  py-1 text-green-900"
+            [outlined]="true"
+            [icon]="'pi pi-pause'"
+            (onClick)="onPause()"
+          ></p-button>
+        }
+        @if (isRunning() || isPause()) {
+          <p-button
+            severity="secondary"
+            styleClass="rounded-md py-1 text-gray-500"
+            [outlined]="true"
+            icon="pi pi-times"
+            (onClick)="onRemove()"
+          ></p-button>
+        }
+      </div>
+    </div>
+  </div>
+</section>

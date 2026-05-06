@@ -1,59 +1,140 @@
-# TasksMangaer
+# Background Task Manager
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+## Overview
 
-## Development server
+This project is a **Background Task Manager** built with Angular. It is a single-page application that allows users to create, manage, and monitor background data collection tasks with real-time updates, pause/resume controls, and detailed data viewing.
 
-To start a local development server, run:
+The application replicates the provided UI designs, including task creation, live progress tracking, activity monitoring, and data visualization.
+
+---
+
+## Features
+
+### Task Management
+
+- Create tasks with:
+  - Task name (required)
+  - Data type selection
+  - Number of records (5–80)
+  - Fetch interval (0.5s–5s)
+
+- Real-time task execution with live progress updates
+- Task statuses:
+  - Pending
+  - Running
+  - Paused
+  - Completed
+
+### Controls
+
+- Pause/Resume individual tasks
+- Global Pause All / Resume All functionality
+- Remove tasks at any time
+
+### Data Viewer
+
+- Detailed task view with:
+  - Live counter (collected / total)
+  - Progress bar and percentage
+  - Task configuration details
+
+- Displays fetched records with:
+  - Avatar/thumbnail
+  - Name/title
+  - Indexed list
+
+- Live updates while viewing active tasks
+
+### Statistics Dashboard
+
+- Real-time counters for:
+  - Running tasks
+  - Paused tasks
+  - Completed tasks
+
+---
+
+## Data Source
+
+This project uses **all three available APIs**:
+
+- **Users API**: https://randomuser.me/api/?results=1
+- **Posts API**: https://jsonplaceholder.typicode.com/posts/{id}
+- **Photos API**: https://jsonplaceholder.typicode.com/photos/{id}
+
+### Why all three?
+
+Using all three APIs provides:
+
+- Flexibility in task configuration
+- Better demonstration of scalable architecture
+- Ability to support multiple data types in a unified system
+- A more realistic simulation of background data processing systems
+
+The application is designed in a way that makes adding new data sources straightforward.
+
+---
+
+## Technology Stack
+
+- Angular 21
+- TypeScript (strict mode)
+- RxJS
+- Angular Reactive Forms
+- Angular HttpClient
+- SCSS for styling
+
+---
+
+## Architecture Highlights
+
+- **State Management**
+  - Centralized task management via a dedicated service
+  - Components subscribe to reactive state updates
+
+- **Reactive Design**
+  - RxJS used for task scheduling and data streams
+  - Real-time UI updates
+
+- **Cancellation Handling**
+  - HTTP requests are properly canceled using RxJS (`takeUntil` / AbortController)
+  - Ensures true pause functionality
+
+- **Performance**
+  - OnPush change detection strategy used where appropriate
+
+- **Clean Code Practices**
+  - Separation of concerns (components vs services)
+  - No business logic in templates
+  - Fully typed code (no `any`)
+
+- **Memory Safety**
+  - Proper subscription cleanup to avoid memory leaks
+
+---
+
+## How to Run
+
+Clone the repository and run:
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Then open your browser at:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The application will load immediately with no additional setup required.
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## Notes
 
-To build the project run:
+- The application is fully self-contained and requires no external configuration.
+- Designed to be easily extendable for additional APIs or features in the future.
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---

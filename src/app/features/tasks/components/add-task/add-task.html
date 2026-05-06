@@ -1,0 +1,67 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="grid gap-4 px-5 py-4">
+  <div>
+    <label class="mb-3 block uppercase text-gray-6 font-medium"
+      >Task Name <span class="text-red-1 ms-1">*</span></label
+    >
+    <input
+      pInputText
+      formControlName="taskName"
+      class="w-full"
+      placeholder="e.g. fetch-customers-q4 "
+    />
+  </div>
+
+  <div>
+    <label class="mb-3 block uppercase text-gray-6 font-medium"
+      >Data Type <span class="text-red-1 ms-1">*</span></label
+    >
+
+    <div class="grid grid-cols-3 gap-3 mt-2">
+      @for (item of dataTypes; track $index) {
+        <div
+          (click)="selectType(item.type, item.endPoint)"
+          class="cursor-pointer p-2 border rounded-lg text-center transition"
+          [ngClass]="{
+            'bg-primary-5 border-primary-6 text-primary-7': isSelected(item.type),
+            'bg-white border-gray-2 text-gray-2': !isSelected(item.type),
+          }"
+        >
+          <i [class]="item.icon + ' text-xl'"></i>
+          <div class="uppercase">{{ item.label }}</div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-x-4">
+    <div>
+      <label class="flex justify-between mb-3">
+        <span class="uppercase text-gray-6 font-medium">Amount</span>
+        <strong class="text-primary-8">{{ taskForm.value.amount }}</strong>
+      </label>
+      <p-slider formControlName="amount" min="5" max="80" step="1"></p-slider>
+    </div>
+    <div>
+      <label class="flex justify-between mb-3">
+        <span class="uppercase text-gray-6 font-medium">Interval</span>
+        <strong class="text-primary-8">{{ taskForm.value.intervalTime }}</strong>
+      </label>
+      <p-slider formControlName="intervalTime" min="0.5" max="5" step="0.1"></p-slider>
+    </div>
+  </div>
+  <div class="border bg-gray-4 border-gray-5 rounded-md p-2">
+    <h2 class="uppercase text-gray-3">API Endpoint</h2>
+    <p class="w-full text-blue-1 h-6">{{ taskForm.getRawValue().apiRndPoint }}</p>
+  </div>
+
+  <div>
+    <button
+      pButton
+      type="submit"
+      label="Start Collection"
+      [disabled]="taskForm.invalid"
+      class="w-full bg-green-1 text-white"
+      icon="pi pi-play"
+    ></button>
+  </div>
+</form>

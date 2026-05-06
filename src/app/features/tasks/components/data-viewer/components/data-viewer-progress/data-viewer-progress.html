@@ -1,0 +1,40 @@
+<div>
+  @let percentage = (task()?.requestNumber ?? 0) / (task()?.task?.amount || 1);
+  <div class="flex justify-between items-center gap-3 mb-4">
+    <div class="flex items-center gap-x-2">
+      <span class="text-primary font-semibold text-2xl">{{ task()?.requestNumber }}</span>
+      <span class="text-gray-6">/</span>
+      <span class="text-gray-6">{{ task()?.task?.amount }}</span>
+    </div>
+    <div class="py-1 px-3 rounded-full border border-green-3 bg-primary-5 text-green-4">
+      <span class="font-medium">{{ percentage | percent }}</span>
+    </div>
+  </div>
+  <div class="bg-gray-13 h-2 rounded-full flex">
+    <div
+      class="h-full rounded-full bg-primary-2"
+      [ngStyle]="{ width: percentage * 100 + '%' }"
+    ></div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2 pt-3">
+    <div class="rounded-md border border-gray-200 p-2 bg-gray-4">
+      <p class="text-gray-6 mb-0.5 text-xs font-medium uppercase">type</p>
+      <p class="font-medium">{{ task()?.task?.dataType }}</p>
+    </div>
+    <div class="rounded-md border border-gray-200 p-2 bg-gray-4">
+      <p class="text-gray-6 mb-0.5 text-xs font-medium uppercase">interval</p>
+      <p class="font-medium">{{ task()?.task?.intervalTime }}s</p>
+    </div>
+    <div class="rounded-md border border-gray-200 p-2 bg-gray-4">
+      <p class="text-gray-6 mb-0.5 text-xs font-medium uppercase">collected</p>
+      <p class="font-medium">{{ task()?.requestNumber }} / {{ task()?.task?.amount }}</p>
+    </div>
+    <div class="rounded-md border border-gray-200 p-2 bg-gray-4">
+      <p class="text-gray-6 mb-0.5 text-xs font-medium uppercase">remaining</p>
+      <p class="font-medium">
+        {{ (task()?.task?.amount ?? 0) - (task()?.requestNumber ?? 0) }}
+      </p>
+    </div>
+  </div>
+</div>

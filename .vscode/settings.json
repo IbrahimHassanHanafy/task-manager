@@ -1,0 +1,12 @@
+{
+  "tailwindCSS.experimental.configFile": {
+    "public/assets/scss/tailwind.css": "**/*"  
+  },
+  "tailwindCSS.includeLanguages": {
+    "html": "html",
+    "scss": "scss",
+    "typescript": "typescript",
+    "ts":"ts"
+  },
+ "scss.lint.unknownAtRules": "ignore"
+}

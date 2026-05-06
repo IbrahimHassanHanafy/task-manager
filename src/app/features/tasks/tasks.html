@@ -1,0 +1,16 @@
+<app-data-pipeline />
+<div class="flex min-h-screen bg-app-bg">
+  <div class="grow h-full flex flex-col">
+    <app-active-tasks />
+    <div class="p-6 h-full">
+      @for (item of tasks(); track item.id) {
+        <app-task-card [data]="item" />
+      } @empty {
+        <app-empty-task />
+      }
+    </div>
+  </div>
+  <div class="w-md border-s-2 border-gray-200">
+    <app-tasks-tabs></app-tasks-tabs>
+  </div>
+</div>

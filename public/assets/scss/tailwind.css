@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-app-bg: var(--app-bg);
+  --color-primary: #127770;
+  --color-primary-1: #2ea398;
+  --color-primary-2: #309488;
+  --color-primary-3: #13978b;
+  --color-primary-4: #0d9488;
+  --color-primary-5: #ecfdf5;
+  --color-primary-6: #52b4a9;
+  --color-primary-7: #4e9d95;
+  --color-primary-8: #177b73;
+  --color-primary-9: #b8e0dc;
+  --color-primary-10: #bbf6db;
+
+  --color-green-1: #0d9488;
+  --color-green-2: #72bdb9;
+  --color-green-3: #72bdb9;
+  --color-green-4: #179b94;
+
+  --color-gray-1: #f0f2f6;
+  --color-gray-2: #aab6c7;
+  --color-gray-3: #96a7be;
+  --color-gray-4: #fbfcfe;
+  --color-gray-5: #e9ecf2;
+  --color-gray-6: #5a697d;
+  --color-gray-7: #eff2f6;
+  --color-gray-8: #9ba9bd;
+  --color-gray-9: #94a3b8;
+  --color-gray-10: #1f2638;
+  --color-gray-11: #475569;
+  --color-gray-12: #7b8895;
+  --color-gray-13: #eef1f6;
+  --color-gray-14: #ebeef3;
+
+
+  --color-blue-1: #5480ef;
+  --color-blue-2: #eff6ff;
+  --color-blue-3: #618ef2;
+  --color-blue-4: #c7dffe;
+
+  --color-red-1: #de455c;
+  --color-red-2: #dc2626;
+
+  --color-orange-1: #d97706;
+
+  --color-black-1: #15253d;
+  --color-black-2: #19283f;
+
+  --color-secondary-1: #61707e;
+
+
+}
